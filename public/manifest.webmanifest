@@ -1,0 +1,66 @@
+{
+  "id": "/",
+  "name": "الهاتف — One UI لريلمي",
+  "short_name": "الهاتف",
+  "description": "تطبيق اتصال عربي قابل للتثبيت من جوجل كروم مع دعم الشريحتين، سجل المكالمات، جهات الاتصال، ومسجل المكالمات.",
+  "lang": "ar",
+  "dir": "rtl",
+  "theme_color": "#10B981",
+  "background_color": "#F2F2F7",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "start_url": "/",
+  "scope": "/",
+  "prefer_related_applications": false,
+  "categories": ["communication", "utilities"],
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  },
+  "protocol_handlers": [
+    {
+      "protocol": "tel",
+      "url": "/?dial=%s"
+    }
+  ],
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "المكالمات الفائتة",
+      "short_name": "الفائتة",
+      "url": "/?tab=recents&filter=missed",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "بحث",
+      "short_name": "بحث",
+      "url": "/?action=search",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "إنشاء جهة اتصال",
+      "short_name": "جهة اتصال جديدة",
+      "url": "/?action=add-contact",
+      "icons": [{ "src": "/pwa-192x192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

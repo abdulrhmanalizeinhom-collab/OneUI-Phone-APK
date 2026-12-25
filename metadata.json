@@ -1,0 +1,6 @@
+{
+  "name": "الهاتف — One UI",
+  "description": "تطبيق اتصال عربي قابل للتثبيت من جوجل كروم بتصميم One UI مع دعم الشريحتين، بحث T9، سجل المكالمات، جهات الاتصال، ومسجل المكالمات الصوتي.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

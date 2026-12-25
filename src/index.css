@@ -1,0 +1,177 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --p-bg: #F2F2F7;
+  --p-canvas: #E8E8EE;
+  --p-surface: #FFFFFF;
+  --p-surface-2: #F7F7FA;
+  --p-surface-hover: #ECECF1;
+  --p-text: #111111;
+  --p-text-2: #5F6368;
+  --p-text-3: #8E9299;
+  --p-border: rgba(0, 0, 0, 0.08);
+  --p-nav: rgba(247, 247, 250, 0.92);
+  --p-accent: #10B981;
+  --p-accent-dark: #059669;
+  --p-blue: #2563EB;
+  --p-oneui-blue: #0072DE;
+  --p-red: #EF4444;
+  --p-orange: #F59E0B;
+  --p-key-active: rgba(0, 0, 0, 0.07);
+  --p-pill: #E2E4EA;
+  --p-shadow: 0 1px 6px rgba(0, 0, 0, 0.035);
+  --p-incall-bg: linear-gradient(170deg, #0D2F27 0%, #143D39 38%, #0E1F2A 100%);
+}
+
+.dark {
+  --p-bg: #000000;
+  --p-canvas: #09090B;
+  --p-surface: #17171A;
+  --p-surface-2: #1F1F24;
+  --p-surface-hover: #28282F;
+  --p-text: #F5F5F7;
+  --p-text-2: #A1A1AA;
+  --p-text-3: #71717A;
+  --p-border: rgba(255, 255, 255, 0.09);
+  --p-nav: rgba(14, 14, 17, 0.92);
+  --p-accent: #12C48B;
+  --p-accent-dark: #0EA373;
+  --p-blue: #60A5FA;
+  --p-oneui-blue: #388EFF;
+  --p-red: #F87171;
+  --p-orange: #FBBF24;
+  --p-key-active: rgba(255, 255, 255, 0.1);
+  --p-pill: #2A2A30;
+  --p-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+  --p-incall-bg: linear-gradient(170deg, #071A16 0%, #0D2B27 40%, #09131B 100%);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100dvh;
+    background-color: var(--p-bg);
+    color: var(--p-text);
+    font-family: "Noto Sans Arabic", "Roboto", "Segoe UI", "Tahoma", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+.font-num {
+  font-family: "Plus Jakarta Sans", "Cairo", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.oneui-scroll {
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.oneui-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.oneui-card {
+  background-color: var(--p-surface);
+  border-radius: 22px;
+  box-shadow: var(--p-shadow);
+}
+
+.keypad-btn {
+  border-radius: 9999px;
+  transition: transform 90ms cubic-bezier(0.16, 1, 0.3, 1), background-color 120ms ease;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.keypad-btn:hover {
+  background-color: var(--p-key-active);
+}
+.keypad-btn:active {
+  background-color: var(--p-key-active);
+  transform: scale(0.93);
+}
+
+.sim-call-btn {
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), filter 120ms ease;
+}
+.sim-call-btn:hover {
+  filter: brightness(1.06);
+}
+.sim-call-btn:active {
+  transform: scale(0.96);
+}
+
+.incall-overlay {
+  background: var(--p-incall-bg);
+  color: #ffffff;
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.94); opacity: 0.65; }
+  70% { transform: scale(1.26); opacity: 0; }
+  100% { transform: scale(1.26); opacity: 0; }
+}
+.pulse-ring {
+  animation: pulse-ring 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+@keyframes rec-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+.rec-dot {
+  animation: rec-blink 1.1s ease-in-out infinite;
+}
+
+@keyframes eq-bar {
+  0%, 100% { transform: scaleY(0.28); }
+  50% { transform: scaleY(1); }
+}
+.eq-playing span {
+  animation: eq-bar 0.72s ease-in-out infinite;
+  transform-origin: bottom;
+}
+.eq-playing span:nth-child(2) { animation-delay: 0.14s; }
+.eq-playing span:nth-child(3) { animation-delay: 0.28s; }
+.eq-playing span:nth-child(4) { animation-delay: 0.42s; }
+.eq-playing span:nth-child(5) { animation-delay: 0.18s; }
+.eq-playing span:nth-child(6) { animation-delay: 0.35s; }
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translate(-50%, 12px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+.toast-anim {
+  animation: toast-in 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes sheet-up {
+  from { transform: translateY(28px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.sheet-anim {
+  animation: sheet-up 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-ring,
+  .rec-dot,
+  .eq-playing span,
+  .toast-anim,
+  .sheet-anim {
+    animation: none;
+  }
+}
